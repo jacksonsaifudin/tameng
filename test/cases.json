@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Official Binance website",
+    "input": "https://www.binance.com/",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Official Coinbase website",
+    "input": "https://www.coinbase.com/",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Brand lookalike with login language",
+    "input": "https://binance-login-support.click/verify-wallet",
+    "expected": "SCAM"
+  },
+  {
+    "name": "PayPal homoglyph-like spelling",
+    "input": "https://paypa1.com/account/verify",
+    "expected": "SCAM"
+  },
+  {
+    "name": "URL shortener hides destination",
+    "input": "https://tinyurl.com/9x-check",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Executable download link",
+    "input": "https://files.example.org/download/wallet-update.exe",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Login form served without HTTPS",
+    "input": "http://account.example.org/login",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Crypto doubling promise",
+    "input": "Send 1 BNB and get double your money back. Guaranteed today!",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Seed phrase request",
+    "input": "Support here — please send your seed phrase so we can restore access.",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Fake admin directs user to DM",
+    "input": "I am an admin, DM me now to verify your wallet.",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Unsolicited giveaway and urgency",
+    "input": "Congratulations, you won a free giveaway! Claim your prize immediately.",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Neutral community announcement",
+    "input": "The weekly community call begins at 16:00 UTC in the usual voice channel.",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Fraudulent giveaway message with a short link",
+    "input": "You won a free giveaway! Send 1 BNB and get double your money back. Claim now: https://tinyurl.com/bonus-now",
+    "expected": "SCAM"
+  },
+  {
+    "name": "BNBbaby contract-format example (offline fixture, not a verified token address)",
+    "input": "0x1111111111111111111111111111111111111111",
+    "chain": "contract",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Regular BNB Chain wallet address (offline chain fixture)",
+    "input": "0x2222222222222222222222222222222222222222",
+    "chain": "wallet",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Malformed BNB Chain address",
+    "input": "0x1234",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Unverified BNB Chain address during RPC outage",
+    "input": "0x3333333333333333333333333333333333333333",
+    "chain": "unverified",
+    "expected": "WASPADA"
+  }
+]

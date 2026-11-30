@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a1114">
+    <meta name="description" content="A community-first scam checker that shows its evidence and keeps final decisions with human moderators.">
+    <title>TAMENG — Community scam defense</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="TAMENG home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>TAMENG<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> COMMUNITY DEFENSE, TOGETHER</div>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">Open source <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A SECOND LOOK BEFORE YOU CLICK</div>
+          <h1>Trust your gut.<br><span>Verify the proof.</span></h1>
+          <p>Scams move fast in online communities. TAMENG checks suspicious links, BNB Chain addresses, and messages — then shows you exactly what it found.</p>
+          <div class="hero-footnote"><span class="shield-icon" aria-hidden="true">◆</span> Built for safer groups. Final calls stay with human admins.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="shield"><div class="shield-inner">T<span>✓</span></div></div>
+          <span class="orbit-label label-top">LOCAL SIGNALS</span>
+          <span class="orbit-label label-right">BSC CHECK</span>
+          <span class="orbit-label label-bottom">HUMAN FIRST</span>
+          <span class="spark spark-one">✳</span><span class="spark spark-two">+</span>
+        </div>
+      </section>
+
+      <section class="checker-layout" aria-labelledby="checker-title">
+        <div class="checker-card">
+          <div class="section-head">
+            <div><div class="eyebrow">THE COMMUNITY CHECKER</div><h2 id="checker-title">What should we look at?</h2></div>
+            <span class="input-limit">UP TO 10,000 CHARACTERS</span>
+          </div>
+          <label class="sr-only" for="suspicious-input">Paste a link, BNB Chain address, or message</label>
+          <textarea id="suspicious-input" maxlength="10000" placeholder="Paste a suspicious link, BNB Chain address, or message here…" spellcheck="false"></textarea>
+          <div class="input-meta"><span>Never share your seed phrase or private key.</span><span id="character-count">0 / 10,000</span></div>
+          <div class="actions-row">
+            <button class="check-button" id="check-button" type="button"><span>Check for scams</span><span class="button-arrow" aria-hidden="true">→</span></button>
+            <span class="local-note"><span class="lock-icon" aria-hidden="true">▣</span> Your input is not published</span>
+          </div>
+          <div class="examples">
+            <span class="examples-label">TRY AN EXAMPLE</span>
+            <button class="example-chip" type="button" data-example="safe">Official site</button>
+            <button class="example-chip" type="button" data-example="phishing">Lookalike link</button>
+            <button class="example-chip" type="button" data-example="message">Scam message</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </div>
+
+        <aside class="stats-card" aria-label="Community activity">
+          <div class="stats-icon" aria-hidden="true">↗</div>
+          <div class="eyebrow">COMMUNITY ACTIVITY</div>
+          <div class="stat-row"><span>Total checks</span><strong id="total-checks">—</strong></div>
+          <div class="stat-row"><span>Scam signals found</span><strong class="stat-scam" id="scam-checks">—</strong></div>
+          <div class="stats-divider"></div>
+          <p>Every check is one more chance for a community to pause and verify.</p>
+          <div class="stats-caption"><span class="live-dot"></span> CHECKER IS READY</div>
+        </aside>
+      </section>
+
+      <section class="result-card" id="result-card" aria-live="polite" hidden>
+        <div class="result-topline">
+          <div class="result-verdict-wrap"><span class="verdict-symbol" id="verdict-symbol">✓</span><div><div class="eyebrow">COUNCIL VERDICT</div><h2 id="verdict-heading">AMAN</h2></div></div>
+          <div class="risk-meter"><div class="risk-meter-label"><span>RISK SCORE</span><strong id="risk-score">0 / 100</strong></div><div class="risk-track"><span id="risk-fill"></span></div></div>
+        </div>
+        <p class="result-summary" id="result-summary"></p>
+        <div class="evidence-heading"><h3>What the checks found</h3><span id="input-type-label"></span></div>
+        <ul class="evidence-list" id="evidence-list"></ul>
+        <div class="examiner-list" id="examiner-list"></div>
+        <p class="human-note"><span aria-hidden="true">✳</span> TAMENG offers signals, not certainty. Keep final decisions in the hands of your community admins.</p>
+      </section>
+
+      <section class="how-section">
+        <div class="how-title"><div class="eyebrow">A CLEARER WAY TO CHECK</div><h2>More than one point of view.</h2></div>
+        <div class="how-grid">
+          <article class="how-item"><span class="how-number">01</span><h3>Paste what feels off</h3><p>Check a link, a BNB Chain address, or a message from your group.</p></article>
+          <article class="how-item"><span class="how-number">02</span><h3>See the signals</h3><p>Independent checks explain the patterns they find in plain language.</p></article>
+          <article class="how-item"><span class="how-number">03</span><h3>Decide together</h3><p>Use the evidence to help your admins make an informed call.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="/">TAMENG<span class="brand-dot">.</span></a><span>Community safety works best when we look out for one another.</span><span>Open source · Human decisions</span></footer>
+  </body>
+</html>

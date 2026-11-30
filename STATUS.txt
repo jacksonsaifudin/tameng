@@ -1,0 +1,19 @@
+## Session — 2026-11-30
+
+### Completed
+- Built the TAMENG Node.js 22 HTTP app, static checker UI, URL/message analysis, optional BSC RPC and AI council modules, local JSON statistics, and optional Telegram long-polling bot.
+- Added English README, MIT license, offline test cases, and local-data ignore rules.
+- The checker page and `POST /api/check` were exercised over HTTP for a URL, message, and BSC address; all returned the expected response shape. The homepage and stats endpoint also responded successfully.
+
+### Run
+- Start the web checker: `node server.js` (opens `http://localhost:3001`; set `PORT` to override).
+- Run tests: `node test/run.mjs`.
+
+### Latest test result
+- `node test/run.mjs`: **17/17 PASS, 0 FAIL**.
+- Node syntax checks passed for the server, modules, bot, browser script, and test runner.
+
+### Remaining work
+- Optional AI and Telegram live-service integrations need user-provided environment credentials before they can be exercised.
+- The BNBbaby contract entry is explicitly an offline contract-format fixture; it does not claim to be a verified live BNBbaby token address.
+- Replace the README screenshot placeholder with release screenshots when available.
