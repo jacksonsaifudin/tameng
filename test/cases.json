@@ -41,7 +41,7 @@
   },
   {
     "name": "Seed phrase request",
-    "input": "Support here — please send your seed phrase so we can restore access.",
+    "input": "Support here \u2014 please send your seed phrase so we can restore access.",
     "expected": "SCAM"
   },
   {
@@ -65,16 +65,16 @@
     "expected": "SCAM"
   },
   {
-    "name": "BNBbaby contract-format example (offline fixture, not a verified token address)",
+    "name": "Unknown contract is unverified (offline fixture)",
     "input": "0x1111111111111111111111111111111111111111",
     "chain": "contract",
-    "expected": "AMAN"
+    "expected": "WASPADA"
   },
   {
     "name": "Regular BNB Chain wallet address (offline chain fixture)",
     "input": "0x2222222222222222222222222222222222222222",
     "chain": "wallet",
-    "expected": "AMAN"
+    "expected": "WASPADA"
   },
   {
     "name": "Malformed BNB Chain address",
@@ -86,5 +86,120 @@
     "input": "0x3333333333333333333333333333333333333333",
     "chain": "unverified",
     "expected": "WASPADA"
+  },
+  {
+    "name": "Brand in subdomain",
+    "input": "https://binance.com.evil.com/login",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Brand in userinfo",
+    "input": "https://binance.com@evil.com/login",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Login brand subdomain of stranger",
+    "input": "https://login.binance.evil.com/",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Brand wrong TLD top",
+    "input": "https://binance.top/",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Brand wrong TLD xyz",
+    "input": "https://metamask.xyz/",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Official subdomain stays clean",
+    "input": "https://accounts.binance.com/",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Pineapple is not Apple",
+    "input": "https://pineapple.com/",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Discard is not Discord",
+    "input": "https://discard.com/",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Shortener subdomain",
+    "input": "https://www.bit.ly/abc",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Raw IP login",
+    "input": "http://203.0.113.7/login",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Javascript scheme",
+    "input": "javascript:alert(1)",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Data scheme",
+    "input": "data:text/html;base64,SGVsbG8=",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Executable in hostname",
+    "input": "https://wallet-update.exe.example.com/",
+    "expected": "WASPADA"
+  },
+  {
+    "name": "Indonesian doubling",
+    "input": "Kirim 1 BNB, nanti kembali dua kali lipat. Dijamin untung!",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Indonesian seed request",
+    "input": "Admin di sini, kirimkan frasa pemulihan dompet kamu untuk verifikasi.",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Indonesian prize",
+    "input": "Selamat! Kamu menang hadiah, klaim sekarang juga, hubungi admin!",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Obfuscated seedphrase",
+    "input": "please send your seedphrase now",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Educational warning is clean",
+    "input": "Never send your seed phrase to anyone. Admins will never ask for it.",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Indonesian educational warning is clean",
+    "input": "Jangan pernah kirim frasa pemulihan ke siapa pun.",
+    "expected": "AMAN"
+  },
+  {
+    "name": "Admin urgency prize combined",
+    "input": "Admin here, urgent: you won a prize, contact admin immediately to claim your prize.",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Bare private key",
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Bare mnemonic",
+    "input": "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima",
+    "expected": "SCAM"
+  },
+  {
+    "name": "Message starting with URL checks later links too",
+    "input": "https://example.com/ read this https://binance.top/login now",
+    "expected": "SCAM"
   }
 ]

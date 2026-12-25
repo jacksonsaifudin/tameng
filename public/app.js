@@ -57,6 +57,23 @@ function renderResult(result) {
     evidenceList.append(row);
   }
 
+  const aiBox = document.querySelector('#ai-opinions');
+  const aiList = document.querySelector('#ai-opinion-list');
+  aiList.replaceChildren();
+  const opinions = result.aiOpinions || [];
+  aiBox.hidden = opinions.length === 0;
+  for (const item of opinions) {
+    const row = document.createElement('li');
+    const content = document.createElement('span');
+    content.append(document.createTextNode(item.opinion));
+    const source = document.createElement('span');
+    source.className = 'evidence-source';
+    source.textContent = `${item.label || 'AI opinion (not verified evidence)'} · ${item.model}`;
+    content.append(source);
+    row.append(content);
+    aiList.append(row);
+  }
+
   const examinerList = document.querySelector('#examiner-list');
   examinerList.replaceChildren();
   for (const examiner of result.examiners || []) {
